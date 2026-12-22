@@ -12,11 +12,16 @@
       "database_name": "agentsam",
       "database_id": "455232e0-1726-4bd0-a03a-d0d25f6c4180",
       "migrations_dir": "migrations/d1"
+    },
+    {
+      "binding": "BUSINESS_DB",
+      "database_name": "inneranimalmedia-business",
+      "database_id": "cf87b717-d4e2-4cf8-bab0-a81268e32d49"
     }
   ],
   "vars": {
     "SERVICE_NAME": "agentsam-plugin-mcp",
     "SERVICE_ENV": "production",
-    "SERVICE_VERSION": "0.2.3"
+    "SERVICE_VERSION": "0.2.4"
   }
 }

@@ -5,10 +5,10 @@ export const PUBLIC_PLUGIN_CATALOG = {
   "plugins": [
     {
       "plugin_key": "agentsam-brand",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "display_name": "AgentSam Brand",
-      "short_description": "Audit and govern your brand",
-      "description": "Understand, define, review, and protect a real brand using authorized evidence from its assets, content, usage, and saved BrandContract context. AgentSam Brand separates observed facts from inferences and proposals, lowers confidence when evidence is missing, and does not silently redefine canonical brand decisions.",
+      "short_description": "Brand intelligence workspace",
+      "description": "Build a reviewable brand workspace from authorized repositories, uploaded archives, connected storage, published websites and brand documents. See a visual asset portfolio, source inventory, actual usage, evidence-backed findings, a draft BrandContract and a human review queue. Coordinate existing typography, image, video, motion, iconography and spatial production tools without pretending that an importable format is editable or that a connected source has been fully inspected.",
       "developer_name": "Inner Animal Media",
       "category": "Productivity",
       "keywords": [
@@ -19,22 +19,26 @@ export const PUBLIC_PLUGIN_CATALOG = {
         "agentsam"
       ],
       "capabilities": [
-        "Audit brand evidence",
-        "Inspect brand assets",
-        "Draft BrandContract context",
-        "Review brand consistency",
-        "Plan brand improvements",
-        "Save approved BrandContract"
+        "Discover authorized brand sources",
+        "Build a visual brand portfolio and asset inventory",
+        "Inspect logo, typography, color, icon, imagery, motion and spatial assets",
+        "Trace actual usage and source provenance",
+        "Review evidence-backed findings and duplicate candidates",
+        "Draft and explicitly approve BrandContract revisions",
+        "Coordinate existing image, video, typography and 3D production tools",
+        "Prepare validated brand kits and delivery plans"
       ],
       "example_prompts": [
-        "Audit our current brand and tell me what is inconsistent.",
-        "Does this landing page actually feel like our brand?",
-        "Draft a BrandContract from the evidence we already have."
+        "Build a reviewable brand workspace from my authorized sources.",
+        "Show our real assets, source coverage and where the brand is used.",
+        "Draft a BrandContract and identify decisions that need my approval."
       ],
       "skill_count": 5,
-      "tool_count": 9,
+      "tool_count": 14,
       "tools": [
         "brand.get_context",
+        "brand.workspace.build",
+        "brand.sources.discover",
         "brand.inspect",
         "brand.assets.list",
         "brand.asset.inspect",
@@ -42,10 +46,13 @@ export const PUBLIC_PLUGIN_CATALOG = {
         "brand.contract.draft",
         "brand.consistency.evaluate",
         "brand.contract.save",
+        "brand.registry.create",
+        "brand.registry.update",
+        "brand.registry.archive",
         "brand.plan"
       ],
       "endpoint_url": "https://plugins.inneranimalmedia.com/mcp/brand",
-      "icon_url": "https://plugins.inneranimalmedia.com/catalog/icons/agentsam-brand.png?v=1.1.0",
+      "icon_url": "https://plugins.inneranimalmedia.com/catalog/icons/agentsam-brand.png?v=1.2.0",
       "publisher_icon_url": "https://plugins.inneranimalmedia.com/catalog/icons/agentsam.svg",
       "oauth_resource": "https://plugins.inneranimalmedia.com/mcp",
       "identity_mode": "studio_handoff",

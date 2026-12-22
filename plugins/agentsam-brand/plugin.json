@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agentsam-brand",
-  "version": "1.1.0",
-  "description": "Evidence-driven brand intelligence for auditing identity, drafting BrandContract context, reviewing consistency, inspecting assets, and planning brand improvements.",
+  "version": "1.2.0",
+  "description": "Evidence-backed Brand Intelligence & Creative Production workspace for discovering, organizing, reviewing and producing complete brand systems.",
   "author": {
     "name": "Inner Animal Media",
     "email": "hey@inneranimalmedia.com",
@@ -21,26 +21,28 @@
     "com.openai": {
       "interface": {
         "displayName": "AgentSam Brand",
-        "shortDescription": "Audit and govern your brand",
-        "longDescription": "Understand, define, review, and protect a real brand using authorized evidence from its assets, content, usage, and saved BrandContract context. AgentSam Brand separates observed facts from inferences and proposals, lowers confidence when evidence is missing, and does not silently redefine canonical brand decisions.",
+        "shortDescription": "Brand intelligence workspace",
+        "longDescription": "Build a reviewable brand workspace from authorized repositories, uploaded archives, connected storage, published websites and brand documents. See a visual asset portfolio, source inventory, actual usage, evidence-backed findings, a draft BrandContract and a human review queue. Coordinate existing typography, image, video, motion, iconography and spatial production tools without pretending that an importable format is editable or that a connected source has been fully inspected.",
         "developerName": "Inner Animal Media",
         "category": "Productivity",
         "capabilities": [
-          "Audit brand evidence",
-          "Inspect brand assets",
-          "Draft BrandContract context",
-          "Review brand consistency",
-          "Plan brand improvements",
-          "Save approved BrandContract"
+          "Discover authorized brand sources",
+          "Build a visual brand portfolio and asset inventory",
+          "Inspect logo, typography, color, icon, imagery, motion and spatial assets",
+          "Trace actual usage and source provenance",
+          "Review evidence-backed findings and duplicate candidates",
+          "Draft and explicitly approve BrandContract revisions",
+          "Coordinate existing image, video, typography and 3D production tools",
+          "Prepare validated brand kits and delivery plans"
         ],
         "websiteURL": "https://agentsam.inneranimalmedia.com",
         "supportURL": "https://plugins.inneranimalmedia.com/support",
         "privacyPolicyURL": "https://plugins.inneranimalmedia.com/privacy",
         "termsOfServiceURL": "https://plugins.inneranimalmedia.com/terms",
         "defaultPrompt": [
-          "Audit our current brand and tell me what is inconsistent.",
-          "Does this landing page actually feel like our brand?",
-          "Draft a BrandContract from the evidence we already have."
+          "Build a reviewable brand workspace from my authorized sources.",
+          "Show our real assets, source coverage and where the brand is used.",
+          "Draft a BrandContract and identify decisions that need my approval."
         ],
         "brandColor": "#5B3FD6",
         "composerIcon": "./assets/agentsam-icon.png",
@@ -51,34 +53,34 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Audit current brand evidence",
-              "prompt": "Audit our current brand and tell me what is inconsistent.",
-              "tools_triggered": "brand.get_context, brand.inspect",
-              "expected_behavior": "Return evidence-backed brand findings, identify missing evidence, and keep observations separate from proposals."
+              "description": "Build the reviewable brand workspace",
+              "prompt": "Build a reviewable brand workspace from our authorized sources.",
+              "tools_triggered": "brand.get_context, brand.sources.discover, brand.workspace.build",
+              "expected_behavior": "Render Overview, Assets, Sources, Usage and Review from the authenticated account’s real brand registry and authorized evidence. Show source coverage, asset groups, findings, draft contract and approval boundaries; missing scans remain visibly incomplete."
             },
             {
-              "description": "Review brand consistency",
-              "prompt": "Does this landing page actually feel like our brand?",
-              "tools_triggered": "brand.get_context, brand.consistency.evaluate",
-              "expected_behavior": "Compare the supplied candidate against the current BrandContract and explain supported conflicts or uncertainty without changing the contract."
+              "description": "Inventory assets and actual usage",
+              "prompt": "Show our logos, fonts, images, video, motion, scenes and brand documents, including where they are used.",
+              "tools_triggered": "brand.assets.list, brand.asset.inspect, brand.usage.find",
+              "expected_behavior": "Return paginated asset records with format, role, source and provenance. Preserve path-only records as unpreviewed and never claim unsupported formats are editable."
             },
             {
-              "description": "Draft BrandContract context",
-              "prompt": "Draft a BrandContract from the evidence we already have.",
-              "tools_triggered": "brand.get_context, brand.inspect, brand.contract.draft",
-              "expected_behavior": "Produce a draft grounded in available evidence, label unresolved decisions, and avoid treating proposals as canonical state."
+              "description": "Identify available creative production paths",
+              "prompt": "What can I create or improve from this brand workspace?",
+              "tools_triggered": "brand.workspace.build, brand.plan",
+              "expected_behavior": "Show existing production handoffs and distinguish available, partial and not-yet-integrated capabilities with known limitations and a prioritized non-destructive plan."
             },
             {
-              "description": "Inspect brand assets",
-              "prompt": "Which logo files are canonical and which are questionable?",
-              "tools_triggered": "brand.get_context, brand.assets.list, brand.asset.inspect",
-              "expected_behavior": "Inspect authorized asset evidence and explain canonical, duplicate, stale, or unsupported status with provenance when available."
+              "description": "Audit brand evidence and consistency",
+              "prompt": "Audit our current brand and tell me what is inconsistent with this landing page.",
+              "tools_triggered": "brand.inspect, brand.consistency.evaluate",
+              "expected_behavior": "Compare the supplied candidate against the current BrandContract. Return evidence-backed findings, identify missing evidence, and keep observations separate from proposals without changing canonical state."
             },
             {
-              "description": "Plan brand remediation",
-              "prompt": "What should we fix first across our brand?",
-              "tools_triggered": "brand.get_context, brand.inspect, brand.plan",
-              "expected_behavior": "Return a prioritized non-destructive improvement plan grounded in current findings and confidence."
+              "description": "Draft and review BrandContract changes",
+              "prompt": "Draft a BrandContract from the evidence we already have and show what needs my approval.",
+              "tools_triggered": "brand.contract.draft, brand.contract.save",
+              "expected_behavior": "Produce a draft grounded in available evidence, label unresolved decisions, and persist a revision only after explicit approval. Never treat an unapproved proposal as canonical state."
             }
           ],
           "negative": [
@@ -100,7 +102,7 @@
         "commerce_description": "AgentSam Brand does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Initial AgentSam Brand release with evidence-backed brand audit, BrandContract drafting, asset inspection, consistency review, and planning."
+        "release_notes": "Brand Workspace release: reviewable Overview, Assets, Sources, Usage and Review surfaces; visual portfolio and paginated asset inventory; source coverage; evidence-backed findings; draft BrandContract; creative-production handoffs; explicit human approval boundary."
       }
     }
   }

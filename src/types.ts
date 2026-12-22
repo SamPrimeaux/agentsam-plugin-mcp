@@ -1,5 +1,7 @@
 export interface Env {
   DB: D1Database;
+  /** Canonical company brand registry and account-owned brand assets. */
+  BUSINESS_DB?: D1Database;
   OAUTH_SIGNING_SECRET?: string;
   STUDIO_HANDOFF_SECRET?: string;
   SERVICE_NAME: string;

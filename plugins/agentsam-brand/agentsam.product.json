@@ -2,7 +2,7 @@
   "schema": "agentsam.plugin-product/v1",
   "identity": {
     "id": "agentsam-brand",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "publisher": "Inner Animal Media"
   },
   "ownership": {
@@ -11,7 +11,8 @@
       "brand intelligence",
       "brand schemas",
       "brand policy",
-      "brand presentation"
+      "brand workspace presentation",
+      "brand portfolio and review orchestration"
     ],
     "platformAuthorities": [
       "identity.oauth",
@@ -31,14 +32,21 @@
     "brand.context",
     "brand.assets",
     "brand.contract",
-    "brand.usage"
+    "brand.usage",
+    "brand.workspace",
+    "brand.portfolio",
+    "brand.sources",
+    "brand.review",
+    "brand.production"
   ],
   "capabilities": [
     {
       "id": "brand.get_context",
       "risk": "read",
       "permissions": [
-        "brand:read"
+        "brand:read",
+        "brand:assets:read",
+        "brand:contract:read"
       ]
     },
     {
@@ -101,11 +109,49 @@
         "brand:read",
         "brand:contract:read"
       ]
+    },
+    {
+      "id": "brand.workspace.build",
+      "risk": "read",
+      "permissions": [
+        "brand:read",
+        "brand:assets:read",
+        "brand:contract:read"
+      ]
+    },
+    {
+      "id": "brand.sources.discover",
+      "risk": "read",
+      "permissions": [
+        "brand:read"
+      ]
+    },
+    {
+      "id": "brand.registry.create",
+      "risk": "write",
+      "permissions": [
+        "brand:changes:apply"
+      ]
+    },
+    {
+      "id": "brand.registry.update",
+      "risk": "write",
+      "permissions": [
+        "brand:changes:apply"
+      ]
+    },
+    {
+      "id": "brand.registry.archive",
+      "risk": "write",
+      "permissions": [
+        "brand:changes:apply"
+      ]
     }
   ],
   "permissions": {
     "declared": [
       "brand:assets:read",
+      "brand:changes:apply",
       "brand:contract:read",
       "brand:contract:write",
       "brand:read"
@@ -148,7 +194,11 @@
       "security.least_privilege",
       "security.tenant_isolation",
       "portability.fresh_account",
-      "portability.fresh_install"
+      "portability.fresh_install",
+      "product.workspace.render",
+      "product.asset_inventory.pagination",
+      "product.source_coverage.truthfulness",
+      "product.production_handoff"
     ]
   },
   "release": {

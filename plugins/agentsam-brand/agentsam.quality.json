@@ -73,6 +73,22 @@
     "portability.fresh_install": {
       "status": "unverified",
       "evidence": "Requires AgentSam plugin verify runtime or cross-repository evidence; static source is not accepted as proof."
+    },
+    "product.workspace.render": {
+      "status": "unverified",
+      "evidence": "Brand workspace renders Overview, Assets, Sources, Usage and Review from the workspace result. Requires runtime product verification; static source is not accepted as proof."
+    },
+    "product.asset_inventory.pagination": {
+      "status": "unverified",
+      "evidence": "Asset inventory handles array, BrandPack v2 items and legacy sample-only scan shapes without silently returning an empty list. Requires runtime product verification; static source is not accepted as proof."
+    },
+    "product.source_coverage.truthfulness": {
+      "status": "unverified",
+      "evidence": "Connected providers are not represented as fully inventoried sources; missing evidence is explicit. Requires runtime product verification; static source is not accepted as proof."
+    },
+    "product.production_handoff": {
+      "status": "unverified",
+      "evidence": "Creative production entries link only to known existing editor surfaces and disclose partial integration boundaries. Requires runtime product verification; static source is not accepted as proof."
     }
   }
 }

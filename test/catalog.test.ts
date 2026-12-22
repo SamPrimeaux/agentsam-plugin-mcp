@@ -24,6 +24,9 @@ describe("public MCP catalog", () => {
 
     expect(writable).toEqual([
       "brand.contract.save",
+      "brand.registry.archive",
+      "brand.registry.create",
+      "brand.registry.update",
       "campaign.brief.save",
       "campaign.concept.save"
     ]);

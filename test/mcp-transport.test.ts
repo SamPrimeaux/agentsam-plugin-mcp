@@ -93,27 +93,29 @@ describe("public MCP transport", () => {
     const brandContext = brandTools.find((tool: any) => tool.name === "brand.get_context");
     const campaignRank = campaignTools.find((tool: any) => tool.name === "campaign.concepts.rank");
 
-    expect(brandContext?._meta?.ui?.resourceUri).toBe("ui://agentsam-brand/snapshot-v1.html");
+    expect(brandContext?._meta?.ui?.resourceUri).toBe("ui://agentsam-brand/workspace-v1.html");
+    const workspaceTool = brandTools.find((tool: any) => tool.name === "brand.workspace.build");
+    expect(workspaceTool?._meta?.ui?.resourceUri).toBe("ui://agentsam-brand/workspace-v1.html");
     expect(campaignRank?._meta?.ui?.resourceUri).toBe("ui://agentsam-campaign/concept-compare-v1.html");
 
     const brandResourcesResponse = await rpc("/mcp/brand", "resources/list");
     const brandResourcesBody = await brandResourcesResponse.json() as any;
     const brandUris = (brandResourcesBody.result?.resources ?? []).map((row: any) => row.uri);
-    expect(brandUris).toContain("ui://agentsam-brand/snapshot-v1.html");
+    expect(brandUris).toContain("ui://agentsam-brand/workspace-v1.html");
     expect(brandUris).not.toContain("ui://agentsam-campaign/concept-compare-v1.html");
 
     const campaignResourcesResponse = await rpc("/mcp/campaign", "resources/list");
     const campaignResourcesBody = await campaignResourcesResponse.json() as any;
     const campaignUris = (campaignResourcesBody.result?.resources ?? []).map((row: any) => row.uri);
     expect(campaignUris).toContain("ui://agentsam-campaign/concept-compare-v1.html");
-    expect(campaignUris).not.toContain("ui://agentsam-brand/snapshot-v1.html");
+    expect(campaignUris).not.toContain("ui://agentsam-brand/workspace-v1.html");
 
     const readResponse = await rpc("/mcp/brand", "resources/read", {
-      uri: "ui://agentsam-brand/snapshot-v1.html"
+      uri: "ui://agentsam-brand/workspace-v1.html"
     });
     const readBody = await readResponse.json() as any;
     expect(readBody.result?.contents?.[0]?.mimeType).toBe("text/html;profile=mcp-app");
-    expect(readBody.result?.contents?.[0]?.text).toContain("Brand Snapshot");
+    expect(readBody.result?.contents?.[0]?.text).toContain("Brand workspace");
   });
 
   it("fails protected execution closed with a standard OAuth challenge when disconnected", async () => {
